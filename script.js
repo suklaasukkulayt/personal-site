@@ -1,3 +1,14 @@
+window.addEventListener("load", () => {
+  const loader = document.querySelector(".loader");
+  setTimeout(() => {
+    loader.classList.add("loader-fading");
+
+    setTimeout(() => {
+      loader.classList.remove("loader-active");
+    }, 800);
+  }, 1000);
+});
+
 const copiedDiv = document.getElementById("copiedDiv");
 const copiedTxt = document.getElementById("copiedTxt");
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));

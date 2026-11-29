@@ -1,3 +1,47 @@
+.loader {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(55, 228, 141);
+  z-index: 10000;
+  opacity: 1;
+  transition: opacity 0.8s ease;
+}
+
+.loader-active {
+  display: flex;
+}
+
+.loader-fading {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.loader::after{
+  content: "";
+  width: 50px;
+  height: 50px;
+  background-color: aquamarine;
+  animation: loader 1s infinite;
+  animation-direction: alternate;
+}
+
+@keyframes loader {
+  from {
+    transform: translateY(-50px) scale(0.5);
+    border-radius: 50%;
+  }
+
+  to {
+    transform: translateY(+50px) scale(1);
+    border-radius: 0%;
+  }
+}
+
 body{
     background: linear-gradient(90deg, #00ffd9 0%, #1092d3 50%, #00ff95 100%);
     font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
